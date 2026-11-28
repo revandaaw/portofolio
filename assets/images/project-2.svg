@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380">
+  <defs>
+    <linearGradient id="p2Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#03060d" />
+    </linearGradient>
+    <linearGradient id="mintAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="380" fill="url(#p2Bg)"/>
+
+  <!-- Browser Frame -->
+  <rect x="30" y="25" width="540" height="30" rx="8" fill="#131c2e" />
+  <circle cx="50" cy="40" r="4" fill="#ef4444" />
+  <circle cx="65" cy="40" r="4" fill="#eab308" />
+  <circle cx="80" cy="40" r="4" fill="#22c55e" />
+  <rect x="110" y="32" width="240" height="16" rx="4" fill="#090d16" />
+  <text x="120" y="44" font-family="monospace" font-size="9" fill="#34d399">https://warungku-pos.app/dashboard</text>
+
+  <!-- App Body -->
+  <rect x="30" y="55" width="540" height="295" fill="#060913" />
+
+  <!-- Sidebar -->
+  <rect x="30" y="55" width="140" height="295" fill="#0a1020" />
+  <text x="52" y="82" font-family="sans-serif" font-size="13" font-weight="bold" fill="#34d399">WarungKu</text>
+  <text x="52" y="94" font-family="sans-serif" font-size="7" fill="#64748b">POS &amp; Inventory SaaS</text>
+
+  <!-- Sidebar Menu Items -->
+  <rect x="42" y="112" width="116" height="26" rx="6" fill="#10b981" opacity="0.15"/>
+  <text x="58" y="129" font-family="sans-serif" font-size="9" font-weight="600" fill="#34d399">📊  Dashboard</text>
+  <text x="58" y="152" font-family="sans-serif" font-size="9" fill="#64748b">🛒  Kasir / POS</text>
+  <text x="58" y="172" font-family="sans-serif" font-size="9" fill="#64748b">📦  Stok Barang</text>
+  <text x="58" y="192" font-family="sans-serif" font-size="9" fill="#64748b">📄  Laporan</text>
+  <text x="58" y="212" font-family="sans-serif" font-size="9" fill="#64748b">⬇️  Ekspor CSV</text>
+  <text x="58" y="232" font-family="sans-serif" font-size="9" fill="#64748b">⚙️  Pengaturan</text>
+
+  <!-- Main Content Area -->
+  <!-- Top KPI Cards -->
+  <g transform="translate(185, 68)">
+    <rect x="0" y="0" width="118" height="55" rx="8" fill="#0f1628" stroke="#1e293b" stroke-width="1"/>
+    <text x="12" y="18" font-family="sans-serif" font-size="8" fill="#64748b">PENJUALAN HARI INI</text>
+    <text x="12" y="38" font-family="sans-serif" font-size="16" font-weight="bold" fill="#34d399">Rp 2.4jt</text>
+    <text x="12" y="49" font-family="sans-serif" font-size="7" fill="#22c55e">▲ +18% vs kemarin</text>
+
+    <rect x="128" y="0" width="118" height="55" rx="8" fill="#0f1628" stroke="#1e293b" stroke-width="1"/>
+    <text x="140" y="18" font-family="sans-serif" font-size="8" fill="#64748b">TOTAL TRANSAKSI</text>
+    <text x="140" y="38" font-family="sans-serif" font-size="16" font-weight="bold" fill="#f8fafc">47</text>
+    <text x="140" y="49" font-family="sans-serif" font-size="7" fill="#94a3b8">transaksi tercatat</text>
+
+    <rect x="256" y="0" width="118" height="55" rx="8" fill="#0f1628" stroke="#1e293b" stroke-width="1"/>
+    <text x="268" y="18" font-family="sans-serif" font-size="8" fill="#64748b">STOK MENIPIS</text>
+    <text x="268" y="38" font-family="sans-serif" font-size="16" font-weight="bold" fill="#f59e0b">5</text>
+    <text x="268" y="49" font-family="sans-serif" font-size="7" fill="#f59e0b">⚠ perlu restock</text>
+  </g>
+
+  <!-- Chart Area (Glassmorphism) -->
+  <g transform="translate(185, 135)">
+    <rect x="0" y="0" width="250" height="130" rx="8" fill="#0f1628" stroke="#1e293b" stroke-width="1"/>
+    <text x="14" y="22" font-family="sans-serif" font-size="10" font-weight="bold" fill="#f8fafc">Laba Kotor 7 Hari Terakhir</text>
+
+    <!-- Bar Chart -->
+    <rect x="22" y="95" width="20" height="20" rx="2" fill="#10b981" opacity="0.5"/>
+    <rect x="52" y="80" width="20" height="35" rx="2" fill="#10b981" opacity="0.6"/>
+    <rect x="82" y="60" width="20" height="55" rx="2" fill="#10b981" opacity="0.7"/>
+    <rect x="112" y="70" width="20" height="45" rx="2" fill="#10b981" opacity="0.65"/>
+    <rect x="142" y="50" width="20" height="65" rx="2" fill="#10b981" opacity="0.8"/>
+    <rect x="172" y="42" width="20" height="73" rx="2" fill="#34d399" opacity="0.9"/>
+    <rect x="202" y="55" width="20" height="60" rx="2" fill="#10b981" opacity="0.75"/>
+    
+    <text x="22" y="122" font-family="sans-serif" font-size="6" fill="#64748b">Sen</text>
+    <text x="52" y="122" font-family="sans-serif" font-size="6" fill="#64748b">Sel</text>
+    <text x="82" y="122" font-family="sans-serif" font-size="6" fill="#64748b">Rab</text>
+    <text x="112" y="122" font-family="sans-serif" font-size="6" fill="#64748b">Kam</text>
+    <text x="142" y="122" font-family="sans-serif" font-size="6" fill="#64748b">Jum</text>
+    <text x="172" y="122" font-family="sans-serif" font-size="6" fill="#64748b">Sab</text>
+    <text x="202" y="122" font-family="sans-serif" font-size="6" fill="#64748b">Min</text>
+  </g>
+
+  <!-- Inventory Table -->
+  <g transform="translate(445, 135)">
+    <rect x="0" y="0" width="115" height="130" rx="8" fill="#0f1628" stroke="#1e293b" stroke-width="1"/>
+    <text x="10" y="20" font-family="sans-serif" font-size="9" font-weight="bold" fill="#f8fafc">Stok Produk</text>
+    
+    <rect x="8" y="30" width="99" height="18" rx="3" fill="#0a1020"/>
+    <text x="14" y="42" font-family="sans-serif" font-size="7" fill="#cbd5e1">Beras 5kg</text>
+    <text x="82" y="42" font-family="sans-serif" font-size="7" fill="#34d399">24</text>
+
+    <rect x="8" y="52" width="99" height="18" rx="3" fill="#0a1020"/>
+    <text x="14" y="64" font-family="sans-serif" font-size="7" fill="#cbd5e1">Minyak 1L</text>
+    <text x="82" y="64" font-family="sans-serif" font-size="7" fill="#f59e0b">3</text>
+
+    <rect x="8" y="74" width="99" height="18" rx="3" fill="#0a1020"/>
+    <text x="14" y="86" font-family="sans-serif" font-size="7" fill="#cbd5e1">Gula 1kg</text>
+    <text x="82" y="86" font-family="sans-serif" font-size="7" fill="#34d399">18</text>
+
+    <rect x="8" y="96" width="99" height="18" rx="3" fill="#0a1020"/>
+    <text x="14" y="108" font-family="sans-serif" font-size="7" fill="#cbd5e1">Telur 1 Tray</text>
+    <text x="82" y="108" font-family="sans-serif" font-size="7" fill="#ef4444">1</text>
+  </g>
+
+  <!-- Bottom Status Bar -->
+  <g transform="translate(185, 278)">
+    <rect x="0" y="0" width="375" height="28" rx="6" fill="#0a1020" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4" fill="#34d399"/>
+    <text x="26" y="18" font-family="mono" font-size="8" fill="#64748b">Multi-Tenant Isolated · 38 Test Cases Passed · Docker Ready</text>
+  </g>
+</svg>

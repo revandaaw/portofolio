@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380">
+  <defs>
+    <linearGradient id="p1Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0a0f" />
+      <stop offset="100%" stop-color="#030204" />
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b8860b" />
+      <stop offset="100%" stop-color="#d4a843" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="380" fill="url(#p1Bg)"/>
+
+  <!-- Browser Chrome -->
+  <rect x="30" y="25" width="540" height="30" rx="8" fill="#1a1218" />
+  <circle cx="50" cy="40" r="4" fill="#ef4444" />
+  <circle cx="65" cy="40" r="4" fill="#eab308" />
+  <circle cx="80" cy="40" r="4" fill="#22c55e" />
+  <rect x="110" y="32" width="240" height="16" rx="4" fill="#0a080c" />
+  <text x="120" y="44" font-family="monospace" font-size="9" fill="#d4a843">https://harveststudio.co.id</text>
+
+  <!-- App Body -->
+  <rect x="30" y="55" width="540" height="295" fill="#08060a" />
+
+  <!-- Top Nav -->
+  <rect x="30" y="55" width="540" height="38" fill="#0d0a0f" />
+  <text x="55" y="79" font-family="serif" font-size="14" font-weight="bold" fill="#d4a843">HARVEST</text>
+  <text x="128" y="79" font-family="serif" font-size="14" fill="#8a8085">STUDIO</text>
+  <rect x="420" y="66" width="80" height="22" rx="3" fill="none" stroke="#d4a843" stroke-width="1"/>
+  <text x="435" y="81" font-family="sans-serif" font-size="9" fill="#d4a843">BOOKING</text>
+
+  <!-- Hero Image Area -->
+  <rect x="45" y="105" width="260" height="225" rx="6" fill="#120e14" />
+  <!-- Camera/Lens Illustration -->
+  <circle cx="175" cy="200" r="55" fill="#1a1520" stroke="#2a2030" stroke-width="2"/>
+  <circle cx="175" cy="200" r="40" fill="#0d0a10" stroke="#d4a843" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="175" cy="200" r="22" fill="#15101a" stroke="#b8860b" stroke-width="1" opacity="0.4"/>
+  <circle cx="175" cy="200" r="8" fill="#d4a843" opacity="0.3"/>
+  <circle cx="162" cy="188" r="4" fill="#ffffff" opacity="0.2"/>
+  <!-- Bokeh dots -->
+  <circle cx="85" cy="140" r="8" fill="#d4a843" opacity="0.08"/>
+  <circle cx="250" cy="260" r="12" fill="#d4a843" opacity="0.06"/>
+  <circle cx="120" cy="290" r="6" fill="#b8860b" opacity="0.1"/>
+  
+  <text x="85" y="285" font-family="serif" font-size="10" fill="#d4a843" opacity="0.6">PROFESSIONAL PHOTOGRAPHY</text>
+  <text x="120" y="300" font-family="serif" font-size="8" fill="#8a8085">&amp; VIDEOGRAPHY SERVICES</text>
+
+  <!-- Right Side Content -->
+  <g transform="translate(320, 105)">
+    <text x="0" y="18" font-family="serif" font-size="20" font-weight="bold" fill="#f5f0e8">Studio Booking</text>
+    <text x="0" y="35" font-family="sans-serif" font-size="9" fill="#8a8085">Pilih paket terbaik untuk momen spesial Anda</text>
+
+    <!-- Package Cards -->
+    <rect x="0" y="50" width="230" height="58" rx="6" fill="#120e14" stroke="#2a2030" stroke-width="1"/>
+    <rect x="6" y="56" width="4" height="46" rx="2" fill="#d4a843"/>
+    <text x="18" y="72" font-family="sans-serif" font-size="10" font-weight="bold" fill="#f5f0e8">Paket Prewedding Gold</text>
+    <text x="18" y="86" font-family="sans-serif" font-size="8" fill="#8a8085">3 Lokasi · 200 Edit · Album Premium</text>
+    <text x="18" y="98" font-family="sans-serif" font-size="9" font-weight="bold" fill="#d4a843">Rp 8.500.000</text>
+    <rect x="168" y="68" width="50" height="22" rx="4" fill="#d4a843" opacity="0.9"/>
+    <text x="178" y="83" font-family="sans-serif" font-size="8" font-weight="600" fill="#0d0a0f">Pesan</text>
+
+    <rect x="0" y="116" width="230" height="58" rx="6" fill="#120e14" stroke="#2a2030" stroke-width="1"/>
+    <rect x="6" y="122" width="4" height="46" rx="2" fill="#818cf8"/>
+    <text x="18" y="138" font-family="sans-serif" font-size="10" font-weight="bold" fill="#f5f0e8">Paket Studio Portrait</text>
+    <text x="18" y="152" font-family="sans-serif" font-size="8" fill="#8a8085">1 Sesi · 50 Edit · Softcopy HD</text>
+    <text x="18" y="164" font-family="sans-serif" font-size="9" font-weight="bold" fill="#818cf8">Rp 1.200.000</text>
+    <rect x="168" y="134" width="50" height="22" rx="4" fill="#818cf8" opacity="0.8"/>
+    <text x="178" y="149" font-family="sans-serif" font-size="8" font-weight="600" fill="#0d0a0f">Pesan</text>
+
+    <!-- Reservation Steps Indicator -->
+    <text x="0" y="200" font-family="sans-serif" font-size="8" fill="#8a8085">ALUR RESERVASI</text>
+    <g transform="translate(0, 208)">
+      <circle cx="10" cy="8" r="8" fill="#d4a843"/>
+      <text x="7" y="11" font-family="sans-serif" font-size="7" font-weight="bold" fill="#0d0a0f">1</text>
+      <line x1="18" y1="8" x2="52" y2="8" stroke="#2a2030" stroke-width="1.5"/>
+      <circle cx="60" cy="8" r="8" fill="#2a2030"/>
+      <text x="57" y="11" font-family="sans-serif" font-size="7" fill="#8a8085">2</text>
+      <line x1="68" y1="8" x2="102" y2="8" stroke="#2a2030" stroke-width="1.5"/>
+      <circle cx="110" cy="8" r="8" fill="#2a2030"/>
+      <text x="107" y="11" font-family="sans-serif" font-size="7" fill="#8a8085">3</text>
+      <line x1="118" y1="8" x2="152" y2="8" stroke="#2a2030" stroke-width="1.5"/>
+      <circle cx="160" cy="8" r="8" fill="#2a2030"/>
+      <text x="157" y="11" font-family="sans-serif" font-size="7" fill="#8a8085">4</text>
+    </g>
+  </g>
+</svg>

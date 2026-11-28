@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revanda Agastar Wijaya | Fullstack Web Developer</title>
+  <meta name="description" content="Portfolio personal Revanda Agastar Wijaya — Fullstack Web Developer, lulusan Teknik Informatika UNJANI. Bertema angkasa darkmode dengan animasi interaktif." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            space: { 950: '#02040a', 900: '#060a17', 850: '#0a1024', 800: '#0f172a', 700: '#1e293b' },
+            cosmic: { blue: '#3b82f6', cyan: '#38bdf8', glow: '#00f2fe' }
+          },
+          fontFamily: {
+            heading: ['Space Grotesk', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['Fira Code', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Cosmic Styles -->
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+
+<body class="bg-space-950 text-slate-100 selection:bg-sky-500 selection:text-white">
+
+  <!-- BACKGROUND -->
+  <canvas id="space-canvas"></canvas>
+  <div class="nebula-glow-1"></div>
+  <div class="nebula-glow-2"></div>
+  <div class="nebula-glow-3"></div>
+
+  <!-- =========================================================================
+       FLOATING NAVBAR
+       ========================================================================= -->
+  <nav class="floating-navbar" id="main-nav" aria-label="Navigasi Utama">
+    <a href="#beranda" class="nav-brand">
+      <span class="brand-dot"></span>
+      <span class="bg-gradient-to-r from-white via-sky-200 to-sky-400 bg-clip-text text-transparent font-bold">
+        Revanda<span class="text-sky-400">.</span>
+      </span>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-1">
+      <a href="#beranda" class="nav-link active">Beranda</a>
+      <a href="#tentang" class="nav-link">Tentang</a>
+      <a href="#keahlian" class="nav-link">Keahlian</a>
+      <a href="#proyek" class="nav-link">Proyek</a>
+      <a href="#pengalaman" class="nav-link">Pengalaman</a>
+      <a href="#kontak" class="nav-link">Kontak</a>
+    </div>
+
+    <div class="hidden lg:block shrink-0">
+      <a href="#kontak" class="nav-cta">
+        <span>Hubungi Saya</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+    </div>
+
+    <button id="mobile-menu-btn" class="lg:hidden text-sky-300 hover:text-white p-1.5 focus:outline-none" aria-label="Toggle Menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-nav-panel" class="mobile-nav-panel lg:hidden">
+    <a href="#beranda" class="nav-link active"><span>Beranda</span><span class="text-sky-400 text-xs">01</span></a>
+    <a href="#tentang" class="nav-link"><span>Tentang Saya</span><span class="text-sky-400 text-xs">02</span></a>
+    <a href="#keahlian" class="nav-link"><span>Keahlian &amp; Stack</span><span class="text-sky-400 text-xs">03</span></a>
+    <a href="#proyek" class="nav-link"><span>Proyek</span><span class="text-sky-400 text-xs">04</span></a>
+    <a href="#pengalaman" class="nav-link"><span>Pengalaman</span><span class="text-sky-400 text-xs">05</span></a>
+    <a href="#kontak" class="nav-link"><span>Hubungi Saya</span><span class="text-sky-400 text-xs">06</span></a>
+  </div>
+
+  <!-- =========================================================================
+       HERO SECTION
+       ========================================================================= -->
+  <section id="beranda" class="relative z-10 min-h-screen flex items-center justify-center pt-28 pb-16 px-4 md:px-8">
+    <div class="max-w-5xl mx-auto text-center flex flex-col items-center">
+
+      <div class="mb-6 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sky-950/40 border border-sky-400/30 text-sky-300 text-xs md:text-sm font-semibold tracking-wide uppercase shadow-[0_0_20px_rgba(56,189,248,0.25)]">
+        <span class="status-beacon"></span>
+        <span>Open to Work — Fullstack Web Developer</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-heading font-extrabold tracking-tight leading-[1.1] mb-6">
+        Halo, Saya <br class="hidden sm:inline" />
+        <span class="text-gradient-cosmic text-glow-blue">Revanda Agastar Wijaya</span>
+      </h1>
+
+      <div class="text-xl sm:text-2xl md:text-3xl text-slate-300 font-medium mb-6 h-10 flex items-center justify-center gap-2">
+        <span class="text-slate-400">Saya seorang</span>
+        <span id="typing-text" class="text-gradient-blue font-bold"></span>
+        <span class="cursor-blink text-2xl md:text-3xl">|</span>
+      </div>
+
+      <p class="max-w-2xl text-slate-400 text-base md:text-lg mb-10 leading-relaxed font-body">
+        Lulusan S1 Teknik Informatika UNJANI (IPK 3,71 — Dengan Pujian) yang berfokus menjadi Fullstack Developer. 
+        Berkomitmen membangun aplikasi web yang fungsional, mudah digunakan, dan sesuai kebutuhan pengguna — 
+        baik dari sisi antarmuka maupun logika sistem.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-14">
+        <a href="#proyek" class="btn-cosmic-primary group">
+          <span>Lihat Proyek Saya</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+        <a href="#tentang" class="btn-cosmic-secondary group">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sky-400 group-hover:rotate-12 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span>Tentang Saya</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl w-full">
+        <div class="cosmic-card p-3.5 flex flex-col items-center text-center">
+          <span class="text-xs text-slate-400 font-mono">LOKASI</span>
+          <span class="text-sm font-bold text-sky-300 mt-1">Subang, Jabar 🇮🇩</span>
+        </div>
+        <div class="cosmic-card p-3.5 flex flex-col items-center text-center">
+          <span class="text-xs text-slate-400 font-mono">PENDIDIKAN</span>
+          <span class="text-sm font-bold text-emerald-400 mt-1">S1 IF — UNJANI</span>
+        </div>
+        <div class="cosmic-card p-3.5 flex flex-col items-center text-center">
+          <span class="text-xs text-slate-400 font-mono">FOKUS UTAMA</span>
+          <span class="text-sm font-bold text-sky-300 mt-1">Fullstack Web Dev</span>
+        </div>
+        <div class="cosmic-card p-3.5 flex flex-col items-center text-center">
+          <span class="text-xs text-slate-400 font-mono">IPK</span>
+          <span class="text-sm font-bold text-indigo-300 mt-1">3,71 / 4,00</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       ABOUT ME
+       ========================================================================= -->
+  <section id="tentang" class="relative z-10 py-24 px-4 md:px-8 border-t border-slate-800/60">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-16">
+        <div class="cosmic-badge mb-3">01 // PROFIL</div>
+        <h2 class="text-3xl md:text-5xl font-heading font-bold text-white">
+          Tentang <span class="text-gradient-blue">Diri Saya</span>
+        </h2>
+        <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm md:text-base">
+          Mengenal lebih dekat siapa saya, perjalanan akademis, dan komitmen dalam pengembangan web.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Foto Profil -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="avatar-orbit-wrapper">
+            <div class="avatar-orbit-ring">
+              <div class="avatar-orbit-satellite"></div>
+            </div>
+            <div class="avatar-frame">
+              <img 
+                src="assets/images/foto-profile.png" 
+                alt="Foto Revanda Agastar Wijaya" 
+                id="profile-img"
+                class="avatar-img hover:scale-105 transition-transform duration-500" 
+              />
+            </div>
+            <div class="floating-stat-badge -bottom-3 -left-4">
+              <span class="text-xl">🎓</span>
+              <div>
+                <div class="text-white font-bold text-xs">IPK 3,71</div>
+                <div class="text-slate-400 text-[10px]">Dengan Pujian</div>
+              </div>
+            </div>
+            <div class="floating-stat-badge -top-3 -right-4">
+              <span class="text-xl">🚀</span>
+              <div>
+                <div class="text-white font-bold text-xs">Fullstack Dev</div>
+                <div class="text-sky-300 text-[10px]">Next.js · Express</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bio -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="cosmic-card p-6 md:p-8">
+            <h3 class="text-xl md:text-2xl font-heading font-bold text-white mb-4 flex items-center gap-2">
+              <span class="text-sky-400">✦</span> Salam kenal!
+            </h3>
+
+            <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-4">
+              Lulusan S1 Teknik Informatika <span class="text-sky-300 font-semibold">Universitas Jenderal Achmad Yani (UNJANI)</span> dengan IPK 3,71/4,00 (Dengan Pujian) yang berfokus menjadi <span class="text-sky-300 font-semibold">Fullstack Developer</span>.
+            </p>
+
+            <p class="text-slate-400 text-sm md:text-base leading-relaxed mb-4">
+              Berpengalaman mengembangkan frontend sistem informasi manajemen rawat jalan berbasis web menggunakan CodeIgniter 4 pada magang IT di rumah sakit, serta menyempurnakan modul antarmuka agar sesuai dengan alur kerja operasional. Menguasai PHP, MySQL, HTML, CSS, dan JavaScript, serta terbiasa melakukan pengujian black-box dan UAT, berkolaborasi dengan tim melalui Git/GitHub, dan menyusun dokumentasi teknis.
+            </p>
+
+            <p class="text-slate-400 text-sm md:text-base leading-relaxed mb-6">
+              Memiliki dasar analisis data dan machine learning dengan Python yang mendukung pengembangan aplikasi berbasis data. Berkomitmen membangun aplikasi web yang fungsional, mudah digunakan, dan sesuai kebutuhan pengguna, baik dari sisi antarmuka maupun logika sistem.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-800">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-sky-950/80 border border-sky-400/30 flex items-center justify-center text-sky-400 flex-shrink-0">✓</div>
+                <div>
+                  <h4 class="text-sm font-semibold text-white">Fullstack Web Dev</h4>
+                  <p class="text-xs text-slate-400">Frontend &amp; Backend — Next.js, Express, Prisma, PostgreSQL.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-indigo-950/80 border border-indigo-400/30 flex items-center justify-center text-indigo-400 flex-shrink-0">⚡</div>
+                <div>
+                  <h4 class="text-sm font-semibold text-white">Pengujian &amp; QA</h4>
+                  <p class="text-xs text-slate-400">Black-box testing, UAT, dokumentasi teknis terstruktur.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-cyan-950/80 border border-cyan-400/30 flex items-center justify-center text-cyan-400 flex-shrink-0">⚙️</div>
+                <div>
+                  <h4 class="text-sm font-semibold text-white">Data &amp; ML Basics</h4>
+                  <p class="text-xs text-slate-400">Python, Pandas, Scikit-learn, Random Forest, SHAP.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-purple-950/80 border border-purple-400/30 flex items-center justify-center text-purple-400 flex-shrink-0">🤝</div>
+                <div>
+                  <h4 class="text-sm font-semibold text-white">Kolaboratif</h4>
+                  <p class="text-xs text-slate-400">Git/GitHub workflow, koordinasi lintas fungsi, Agile.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4">
+            <div class="cosmic-card p-4 text-center">
+              <div class="text-2xl md:text-3xl font-heading font-extrabold text-sky-400">2</div>
+              <div class="text-xs text-slate-400 mt-1">Proyek Fullstack</div>
+            </div>
+            <div class="cosmic-card p-4 text-center">
+              <div class="text-2xl md:text-3xl font-heading font-extrabold text-cyan-300">8+</div>
+              <div class="text-xs text-slate-400 mt-1">Tech Stack</div>
+            </div>
+            <div class="cosmic-card p-4 text-center">
+              <div class="text-2xl md:text-3xl font-heading font-extrabold text-indigo-400">3,71</div>
+              <div class="text-xs text-slate-400 mt-1">IPK Cum Laude</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SKILLS
+       ========================================================================= -->
+  <section id="keahlian" class="relative z-10 py-24 px-4 md:px-8 border-t border-slate-800/60">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-16">
+        <div class="cosmic-badge mb-3">02 // ARSENAL TEKNIS</div>
+        <h2 class="text-3xl md:text-5xl font-heading font-bold text-white">
+          Keahlian &amp; <span class="text-gradient-blue">Teknologi</span>
+        </h2>
+        <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm md:text-base">
+          Perangkat dan bahasa pemrograman yang saya gunakan untuk membangun aplikasi web fullstack.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Frontend -->
+        <div class="cosmic-card tilt-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sky-950/80 border border-sky-400/40 flex items-center justify-center text-sky-400 mb-5 shadow-[0_0_15px_rgba(56,189,248,0.2)]">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-white mb-2">Frontend</h3>
+            <p class="text-slate-400 text-xs mb-6">Antarmuka interaktif, responsif, dan estetis.</p>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-200">React &amp; Next.js</span><span class="text-sky-400">88%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-progress" style="width: 88%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-200">TypeScript</span><span class="text-sky-400">85%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-progress" style="width: 85%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-200">Tailwind CSS</span><span class="text-sky-400">90%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-progress" style="width: 90%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-200">HTML, CSS &amp; JavaScript</span><span class="text-sky-400">92%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-progress" style="width: 92%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="cosmic-card tilt-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-indigo-950/80 border border-indigo-400/40 flex items-center justify-center text-indigo-400 mb-5 shadow-[0_0_15px_rgba(99,102,241,0.2)]">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" /></svg>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-white mb-2">Backend &amp; Database</h3>
+            <p class="text-slate-400 text-xs mb-6">API, logika server, ORM, dan basis data.</p>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-200">Node.js &amp; Express.js</span><span class="text-indigo-400">85%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-progress" style="width: 85%; background: linear-gradient(90deg, #4f46e5, #818cf8)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-200">Prisma ORM</span><span class="text-indigo-400">82%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-progress" style="width: 82%; background: linear-gradient(90deg, #4f46e5, #818cf8)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-200">PostgreSQL &amp; MySQL</span><span class="text-indigo-400">80%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-progress" style="width: 80%; background: linear-gradient(90deg, #4f46e5, #818cf8)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-200">PHP &amp; CodeIgniter 4</span><span class="text-indigo-400">78%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-progress" style="width: 78%; background: linear-gradient(90deg, #4f46e5, #818cf8)"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="cosmic-card tilt-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-400/40 flex items-center justify-center text-cyan-400 mb-5 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" /></svg>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-white mb-2">Tools &amp; DevOps</h3>
+            <p class="text-slate-400 text-xs mb-6">Produktivitas, deployment, dan kolaborasi.</p>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-200">Git &amp; GitHub</span><span class="text-cyan-400">88%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-progress" style="width: 88%; background: linear-gradient(90deg, #0891b2, #22d3ee)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-200">Docker</span><span class="text-cyan-400">72%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-progress" style="width: 72%; background: linear-gradient(90deg, #0891b2, #22d3ee)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-200">JWT Auth &amp; Security</span><span class="text-cyan-400">80%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-progress" style="width: 80%; background: linear-gradient(90deg, #0891b2, #22d3ee)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-200">Python &amp; Data Analysis</span><span class="text-cyan-400">75%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-progress" style="width: 75%; background: linear-gradient(90deg, #0891b2, #22d3ee)"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Badges -->
+      <div class="mt-12 p-6 rounded-2xl bg-space-900/50 border border-slate-800 text-center">
+        <span class="text-xs uppercase font-mono tracking-widest text-slate-400 block mb-4">Teknologi &amp; Ekosistem yang Dikuasai</span>
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">Next.js 16</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">React 19</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">TypeScript</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">Tailwind CSS v4</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">Express.js</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">Prisma ORM</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">PostgreSQL</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">MySQL</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">SQLite</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">PHP / CodeIgniter 4</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">JWT Auth</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">Docker</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">Python / Scikit-learn</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-sky-300 border border-sky-500/20">Cloud Computing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PROJECTS (2 PROYEK NYATA + CLICKABLE DETAIL MODAL)
+       ========================================================================= -->
+  <section id="proyek" class="relative z-10 py-24 px-4 md:px-8 border-t border-slate-800/60">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-12">
+        <div class="cosmic-badge mb-3">03 // KARYA &amp; PROYEK</div>
+        <h2 class="text-3xl md:text-5xl font-heading font-bold text-white">
+          Proyek <span class="text-gradient-blue">Fullstack</span>
+        </h2>
+        <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm md:text-base">
+          Aplikasi web yang telah saya rancang dan bangun secara end-to-end. Klik kartu untuk melihat detail lengkap.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+
+        <!-- Project 1: Harvest Studio -->
+        <div class="project-card cosmic-card tilt-card transition-all duration-300 cursor-pointer group" data-project="harvest-studio" onclick="openProjectModal('harvest-studio')">
+          <div class="relative overflow-hidden aspect-[16/10] bg-slate-900 border-b border-slate-800">
+            <img src="assets/images/project-1.png" alt="Harvest Studio" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-amber-950/80 border border-amber-400/40 text-amber-300 text-[10px] font-mono uppercase tracking-wider">
+              Fullstack
+            </div>
+            <!-- Hover overlay -->
+            <div class="absolute inset-0 bg-sky-950/0 group-hover:bg-sky-950/40 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+              <div class="bg-sky-500/20 backdrop-blur-sm border border-sky-400/50 rounded-full px-5 py-2.5 text-sky-200 text-sm font-semibold flex items-center gap-2 shadow-[0_0_20px_rgba(56,189,248,0.3)]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                Lihat Detail
+              </div>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-heading font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">
+              Harvest Studio
+            </h3>
+            <p class="text-slate-400 text-xs md:text-sm leading-relaxed mb-4">
+              Platform web fullstack untuk studio foto &amp; videografi dengan tema Dark Luxury. Sistem reservasi 4 langkah, galeri portofolio interaktif, dan panel admin lengkap.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="px-2 py-0.5 rounded text-[11px] bg-amber-950/60 border border-amber-400/20 text-amber-300 font-mono">Next.js 16</span>
+              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 font-mono">React 19</span>
+              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 font-mono">TypeScript</span>
+              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 font-mono">Express.js</span>
+              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 font-mono">Prisma</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-sky-400 font-semibold pt-3 border-t border-slate-800/80">
+              <span>Klik untuk detail lengkap</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: WarungKu POS -->
+        <div class="project-card cosmic-card tilt-card transition-all duration-300 cursor-pointer group" data-project="warungku-pos" onclick="openProjectModal('warungku-pos')">
+          <div class="relative overflow-hidden aspect-[16/10] bg-slate-900 border-b border-slate-800">
+            <img src="assets/images/project-2.png" alt="WarungKu POS" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-emerald-950/80 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono uppercase tracking-wider">
+              SaaS Fullstack
+            </div>
+            <div class="absolute inset-0 bg-sky-950/0 group-hover:bg-sky-950/40 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+              <div class="bg-sky-500/20 backdrop-blur-sm border border-sky-400/50 rounded-full px-5 py-2.5 text-sky-200 text-sm font-semibold flex items-center gap-2 shadow-[0_0_20px_rgba(56,189,248,0.3)]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                Lihat Detail
+              </div>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-heading font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">
+              WarungOS
+            </h3>
+            <p class="text-slate-400 text-xs md:text-sm leading-relaxed mb-4">
+              Aplikasi web SaaS untuk pemilik warung kelontong &amp; UMKM Indonesia — kasir digital, manajemen stok, laporan keuangan, dan arsitektur multi-tenant.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="px-2 py-0.5 rounded text-[11px] bg-emerald-950/60 border border-emerald-400/20 text-emerald-300 font-mono">Next.js</span>
+              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 font-mono">TypeScript</span>
+              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 font-mono">Prisma</span>
+              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 font-mono">PostgreSQL</span>
+              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300 font-mono">Docker</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-sky-400 font-semibold pt-3 border-t border-slate-800/80">
+              <span>Klik untuk detail lengkap</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PROJECT DETAIL MODAL
+       ========================================================================= -->
+  <div id="project-modal" class="project-modal-overlay" onclick="closeProjectModal(event)">
+    <div class="project-modal-content" onclick="event.stopPropagation()">
+      <!-- Close Button -->
+      <button onclick="closeProjectModal()" class="absolute top-4 right-4 z-50 w-10 h-10 rounded-full bg-slate-800/80 border border-slate-700 hover:border-sky-400 text-slate-400 hover:text-white flex items-center justify-center transition-all hover:scale-110" aria-label="Tutup">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+
+      <!-- Modal Body (dynamic) -->
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       EXPERIENCE TIMELINE
+       ========================================================================= -->
+  <section id="pengalaman" class="relative z-10 py-24 px-4 md:px-8 border-t border-slate-800/60">
+    <div class="max-w-4xl mx-auto">
+
+      <div class="text-center mb-16">
+        <div class="cosmic-badge mb-3">04 // PERJALANAN</div>
+        <h2 class="text-3xl md:text-5xl font-heading font-bold text-white">
+          Pengalaman &amp; <span class="text-gradient-blue">Pendidikan</span>
+        </h2>
+        <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm md:text-base">
+          Jejak langkah akademis dan profesional saya dalam dunia teknologi informasi.
+        </p>
+      </div>
+
+      <div class="relative pl-8 md:pl-0">
+        <div class="timeline-stem"></div>
+        <div class="space-y-12">
+
+          <!-- Node 1: Magang IT RS Hamori -->
+          <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="md:w-5/12 text-left md:text-right">
+              <span class="text-xs font-mono text-sky-400 uppercase tracking-widest">Jun – Agu 2025</span>
+              <h3 class="text-lg font-heading font-bold text-white mt-1">Magang IT — RS Hamori, Subang</h3>
+              <p class="text-xs text-slate-400 mt-2">Mengembangkan frontend sistem informasi manajemen rawat jalan menggunakan CodeIgniter 4. Menyempurnakan modul UI agar sesuai alur kerja operasional rumah sakit.</p>
+            </div>
+            <div class="absolute -left-[39px] md:relative md:left-0 flex items-center justify-center">
+              <div class="timeline-star-node"></div>
+            </div>
+            <div class="md:w-5/12">
+              <div class="cosmic-card p-4 text-xs text-slate-300">
+                <span class="text-sky-300 font-semibold">Kontribusi Utama:</span> Berkoordinasi dengan tim IT/pengembang, mendukung black-box testing &amp; UAT, mengimplementasikan fitur dan menguji sistem di lingkungan operasional. Menyusun dokumentasi teknis proyek.
+              </div>
+            </div>
+          </div>
+
+          <!-- Node 2: Bangkit Academy -->
+          <div class="relative flex flex-col md:flex-row-reverse items-start md:items-center justify-between gap-6">
+            <div class="md:w-5/12 text-left">
+              <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest">2024</span>
+              <h3 class="text-lg font-heading font-bold text-white mt-1">Peserta Kohort Cloud Computing — Bangkit Academy</h3>
+              <p class="text-xs text-slate-400 mt-2">Menyelesaikan program pembelajaran terstruktur di bidang cloud computing, pengembangan perangkat lunak, dan rekayasa kolaboratif.</p>
+            </div>
+            <div class="absolute -left-[39px] md:relative md:left-0 flex items-center justify-center">
+              <div class="timeline-star-node" style="border-color: #818cf8; box-shadow: 0 0 15px #818cf8;"></div>
+            </div>
+            <div class="md:w-5/12">
+              <div class="cosmic-card p-4 text-xs text-slate-300">
+                <span class="text-indigo-300 font-semibold">Pencapaian:</span> Mengerjakan proyek teknis secara tim dalam kurikulum yang dibimbing mentor dan selaras dengan kebutuhan industri.
+              </div>
+            </div>
+          </div>
+
+          <!-- Node 3: S1 Teknik Informatika UNJANI -->
+          <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="md:w-5/12 text-left md:text-right">
+              <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest">2022 – 2026</span>
+              <h3 class="text-lg font-heading font-bold text-white mt-1">S1 Teknik Informatika — UNJANI</h3>
+              <p class="text-xs text-slate-400 mt-2">Universitas Jenderal Achmad Yani. IPK 3,71/4,00 (Predikat Dengan Pujian). Konsentrasi: Data &amp; Software Engineering. Program studi terakreditasi Unggul.</p>
+            </div>
+            <div class="absolute -left-[39px] md:relative md:left-0 flex items-center justify-center">
+              <div class="timeline-star-node" style="border-color: #22d3ee; box-shadow: 0 0 15px #22d3ee;"></div>
+            </div>
+            <div class="md:w-5/12">
+              <div class="cosmic-card p-4 text-xs text-slate-300">
+                <span class="text-cyan-300 font-semibold">Mata Kuliah Relevan:</span> Basis Data, Data Mining, Rekayasa Perangkat Lunak, Pemodelan PL, Pengujian PL, Manajemen Proyek, Teknologi Web, Cloud Computing, Keamanan Informasi.
+              </div>
+            </div>
+          </div>
+
+          <!-- Node 4: Karya Ilmiah -->
+          <div class="relative flex flex-col md:flex-row-reverse items-start md:items-center justify-between gap-6">
+            <div class="md:w-5/12 text-left">
+              <span class="text-xs font-mono text-purple-400 uppercase tracking-widest">2025 – 2026</span>
+              <h3 class="text-lg font-heading font-bold text-white mt-1">Tugas Akhir &amp; Karya Ilmiah</h3>
+              <p class="text-xs text-slate-400 mt-2">Prediksi Inflasi Nasional Indonesia menggunakan Random Forest Regression &amp; SHAP. Artikel ilmiah disubmit ke JPNM (dalam proses review).</p>
+            </div>
+            <div class="absolute -left-[39px] md:relative md:left-0 flex items-center justify-center">
+              <div class="timeline-star-node" style="border-color: #c084fc; box-shadow: 0 0 15px #c084fc;"></div>
+            </div>
+            <div class="md:w-5/12">
+              <div class="cosmic-card p-4 text-xs text-slate-300">
+                <span class="text-purple-300 font-semibold">Hasil:</span> Model teroptimasi mencapai RMSE 0,5177, MAPE 13,07%, dan R² 0,7624 dengan walk-forward validation &amp; GridSearchCV. Analisis SHAP menunjukkan lag inflasi dan IHK sebagai prediktor dominan.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       CONTACT
+       ========================================================================= -->
+  <section id="kontak" class="relative z-10 py-24 px-4 md:px-8 border-t border-slate-800/60">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="text-center mb-16">
+        <div class="cosmic-badge mb-3">05 // KONTAK</div>
+        <h2 class="text-3xl md:text-5xl font-heading font-bold text-white">
+          Hubungi <span class="text-gradient-blue">Saya</span>
+        </h2>
+        <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm md:text-base">
+          Tertarik mengajak saya berkolaborasi, membuka peluang kerja, atau sekadar berbagi cerita koding? Kirimkan pesan Anda!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Info Kontak -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="cosmic-card p-6">
+            <h3 class="text-lg font-heading font-bold text-white mb-2 flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+              Siap Dihubungi
+            </h3>
+            <p class="text-slate-400 text-xs mb-6 leading-relaxed">
+              Saya siap membaca pesan Anda. Jangan ragu menyapa melalui formulir atau kontak langsung di bawah ini.
+            </p>
+
+            <div class="space-y-4 text-sm">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-sky-950/80 border border-sky-400/30 flex items-center justify-center text-sky-400">✉️</div>
+                <div>
+                  <div class="text-[11px] text-slate-400">Email</div>
+                  <a href="mailto:revandaagastar@gmail.com" class="text-sky-300 font-semibold hover:underline">revandaagastar@gmail.com</a>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-emerald-950/80 border border-emerald-400/30 flex items-center justify-center text-emerald-400">💬</div>
+                <div>
+                  <div class="text-[11px] text-slate-400">WhatsApp</div>
+                  <span class="text-slate-200 font-semibold">+62 821-1977-6841</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-indigo-950/80 border border-indigo-400/30 flex items-center justify-center text-indigo-400">📍</div>
+                <div>
+                  <div class="text-[11px] text-slate-400">Lokasi</div>
+                  <span class="text-slate-200 font-semibold">Subang, Jawa Barat, Indonesia</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-6 mt-6 border-t border-slate-800 flex items-center gap-3">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-400 text-slate-400 hover:text-sky-300 flex items-center justify-center transition-all hover:scale-105" aria-label="GitHub">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+              <a href="https://linkedin.com/in/revanda-agastar" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-400 text-slate-400 hover:text-sky-300 flex items-center justify-center transition-all hover:scale-105" aria-label="LinkedIn">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="lg:col-span-7">
+          <div class="cosmic-card p-6 md:p-8">
+            <h3 class="text-xl font-heading font-bold text-white mb-2">Kirim Pesan</h3>
+            <p class="text-slate-400 text-xs mb-6">Isi formulir di bawah untuk menghubungi saya langsung.</p>
+
+            <form id="cosmic-contact-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="form-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Nama Anda *</label>
+                  <input type="text" id="form-name" required placeholder="misal: Budi Santoso" class="cosmic-input" />
+                </div>
+                <div>
+                  <label for="form-email" class="block text-xs font-semibold text-slate-300 mb-1.5">Email Anda *</label>
+                  <input type="email" id="form-email" required placeholder="nama@perusahaan.com" class="cosmic-input" />
+                </div>
+              </div>
+              <div>
+                <label for="form-subject" class="block text-xs font-semibold text-slate-300 mb-1.5">Subjek</label>
+                <input type="text" id="form-subject" placeholder="Peluang Kolaborasi / Pekerjaan / Freelance" class="cosmic-input" />
+              </div>
+              <div>
+                <label for="form-message" class="block text-xs font-semibold text-slate-300 mb-1.5">Pesan Anda *</label>
+                <textarea id="form-message" rows="4" required placeholder="Halo Revanda, kami memiliki proyek web yang cocok..." class="cosmic-input resize-none"></textarea>
+              </div>
+              <button type="submit" id="btn-submit-message" class="btn-cosmic-primary w-full mt-2">
+                <span>Kirim Pesan</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="relative z-10 border-t border-slate-900 bg-space-950 py-10 px-4 text-center">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="text-slate-400 font-mono">SUBANG, JAWA BARAT // INDONESIA</span>
+      </div>
+      <div class="text-slate-400">
+        &copy; 2026 <span class="text-sky-300 font-semibold">Revanda Agastar Wijaya</span>. All rights reserved.
+      </div>
+      <div class="font-mono text-slate-500">
+        Fullstack Web Developer 🚀
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="cosmic-toast" class="cosmic-toast" role="alert">
+    <div class="w-8 h-8 rounded-full bg-sky-500/20 border border-sky-400 flex items-center justify-center text-sky-300 text-sm">🚀</div>
+    <div>
+      <div class="text-sm font-bold text-white">Pesan Berhasil Dikirim!</div>
+      <div class="text-xs text-slate-300">Terima kasih, pesan Anda telah saya terima.</div>
+    </div>
+  </div>
+
+  <!-- Back To Top -->
+  <button id="back-to-top-btn" class="btn-back-to-top" aria-label="Kembali ke atas">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+  </button>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
